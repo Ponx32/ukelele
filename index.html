@@ -219,6 +219,88 @@ body:not(.enfeed) .w{zoom:var(--zo,1)}
 .pvs .cara{top:8px!important;left:10px!important;height:82px!important}
 @media(prefers-reduced-motion:reduce){.slide:not(.pvs) .cara{animation:none}}
 #lienzo{display:block;width:100%;max-width:260px;height:auto;margin:10px auto;border-radius:14px;background:repeating-conic-gradient(#d9e2e6 0 25%,#fff 0 50%) 0 0/22px 22px;touch-action:none;cursor:grab}.campo input[type=range]{width:100%}
+#guia svg{display:block;width:100%;max-width:420px;margin:0 auto;font:700 12.5px var(--tx);fill:var(--fg)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pasos button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font-size:.8rem}
+.pasos [aria-pressed="true"]{border-color:var(--fg)}
+#guia .gira{transform-origin:180px 180px;transform:scaleY(1) rotate(0deg);transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+#guia[data-p="2"] .gira{transform:scaleY(-1) rotate(-90deg)}
+#guia[data-p="3"] .gira{transform:scaleY(1) rotate(-90deg)}
+#guia .partes,#guia .nombres{transition:opacity .4s}
+#guia .nom{transition:transform 1.4s cubic-bezier(.6,0,.3,1)}
+#guia[data-p="2"] .nom{transform:translateY(var(--d))}
+#guia[data-p="3"] .nom{transform:translateY(calc(-1 * var(--d)))}
+#guia[data-p="1"] .nombres{opacity:0;pointer-events:none}
+#guia:not([data-p="1"]) .partes{opacity:0}
+#guia .n1,#guia .n2,#guia .n3{display:none}
+#guia[data-p="1"] .n1,#guia[data-p="2"] .n2,#guia[data-p="3"] .n3{display:block}
+@media(prefers-reduced-motion:reduce){#guia *{transition:none!important}}
+.nota{font-size:.9rem;text-align:center;margin:10px 0}
+.cuerdon{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;border:2px solid var(--c)}
+.cuerdon b{color:var(--c);width:64px;text-align:left}
+.cuerdon i{flex:1;border-radius:9px;background:var(--c)}
+.cuerdon span{color:var(--c)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.dos span{border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.85rem}
+#barras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;margin-top:12px}
+#barras button{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 0;background:none;border:0}
+#barras i{display:block;width:100%;height:var(--h);background:var(--c);border-radius:12px 12px 4px 4px;transition:transform .2s;transform-origin:bottom}
+#barras .si i{transform:scaleY(1.12)}
+#barras b{margin-top:6px}
+.panico{text-align:center}
+.caja{position:relative;width:190px;height:170px;margin:112px auto 14px;border-radius:20px;border:10px solid transparent;background:linear-gradient(#2b2b30,#2b2b30) padding-box,repeating-linear-gradient(45deg,#ffd21f 0 12px,#1b1b1f 12px 24px) border-box;perspective:600px}
+#rojo{position:absolute;left:35px;top:25px;width:100px;height:100px;border-radius:50%;border:6px solid #8d8d92;background:radial-gradient(circle at 35% 30%,#ff7a6b,#d61f1f 55%,#8c0d0d);color:#fff;font:800 1rem var(--ft);box-shadow:0 8px 0 #5c0808;padding:0}
+#rojo:disabled{opacity:1}
+#rojo:not(:disabled):active{transform:translateY(6px);box-shadow:0 2px 0 #5c0808}
+#tapa{position:absolute;inset:4px;border-radius:14px;border:3px solid #ffb3a8;background:linear-gradient(150deg,#ffffff66,#e0352555 40%,#e03525aa);transform-origin:top center;transition:transform .45s cubic-bezier(.4,1.4,.5,1);display:flex;align-items:flex-end;justify-content:center;padding:0 0 10px;z-index:2;color:#fff;font:800 .75rem var(--ft);text-shadow:0 1px 3px #000}
+#tapa.abierta{transform:rotateX(125deg);pointer-events:none}
+#tapa.abierta span{visibility:hidden}
+#borrar{max-width:320px;border-radius:18px;border:3px solid #d61f1f;background:var(--card);color:var(--fg);padding:20px}
+#borrar::backdrop{background:#000a}
+#borrar button{width:100%;margin-top:8px}
+@media(prefers-reduced-motion:reduce){#tapa{transition:none}}
+#guia .piernas{opacity:0;transition:opacity .4s;pointer-events:none}
+#guia[data-p="3"] .piernas{opacity:1;transition:opacity .6s 1.1s}
+body.zurda svg[aria-label^="Mástil"],body.zurda #guia svg.uk{transform:scaleX(-1)}
+body.zurda svg[aria-label^="Mástil"] text,body.zurda #guia svg.uk text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.gr{display:inline-block;min-width:26px;margin-left:6px;padding:1px 6px;border-radius:7px;background:var(--line);font-size:12px;font-weight:800;text-align:center}
+.gpie{text-align:center;font-size:.8rem;margin:4px 0}
+.metodo{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.metodo .fg{display:flex;gap:10px;align-items:center;margin:6px 0}
+.metodo .fg .gr{margin:0;min-width:44px;padding:4px}
+#flota{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--acc);color:var(--on);border:2px solid var(--card);box-shadow:0 6px 18px #0005;z-index:9}
+#flota svg{width:28px;height:28px}
+body:has(#n6[aria-current="true"]) #flota,body:has(dialog[open]) #flota{display:none}
+#m{padding-bottom:64px}
+#nv button{font-size:10px;min-width:0}
+#hoja{width:min(440px,96vw);max-height:88vh;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--fg);padding:14px}
+#hoja::backdrop{background:#0009}
+.hcab{display:flex;justify-content:space-between;align-items:center}
+.hcab h2{margin:0}
+.rej{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.rej .aco{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:6px 2px;margin:0;border:2px solid var(--line);border-radius:14px;background:none;color:var(--fg);box-shadow:none}
+.rej .aco.on{border-color:var(--acc)}
+.rej .dg,.rej svg{max-width:100%}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.chips button{padding:8px 0;margin:0;min-width:0;font-size:13px}
+.chips [aria-pressed="true"]{background:var(--acc);color:var(--on)}
+.dedo{position:sticky;bottom:0;background:var(--card);padding:8px 0;margin-bottom:0}
+#hoja .dedo{bottom:-14px;padding-bottom:16px;border-top:1px solid var(--line)}
+/* botón de acordes: arriba a la derecha y resaltado */
+#flota{top:calc(128px + env(safe-area-inset-top,0px));bottom:auto;right:14px;width:56px;height:56px;background:#ff4f64;color:#fff;border:3px solid #fff;box-shadow:0 6px 18px #0006;animation:latido 2s ease-out infinite}
+#flota::after{content:"Acordes";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:#ff4f64;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:4px 7px;border-radius:99px}
+@keyframes latido{0%{box-shadow:0 6px 18px #0006,0 0 0 0 #ff4f64cc}70%,100%{box-shadow:0 6px 18px #0006,0 0 0 14px #ff4f6400}}
+@media (prefers-reduced-motion:reduce){#flota{animation:none;box-shadow:0 6px 18px #0006,0 0 0 5px #ff4f6466}}
+body:not(.enfeed) #flota{top:calc(8px + env(safe-area-inset-top,0px));width:46px;height:46px}
+body:not(.enfeed) #flota::after{display:none}
+body:not(.enfeed):not(.dem) .top{padding-right:54px}
+/* la palabra ACORDES dentro del círculo, en todas las pantallas */
+#flota,body:not(.enfeed) #flota{width:64px;height:64px;flex-direction:column;gap:2px}
+#flota svg{width:22px;height:22px}
+#flota::after,body:not(.enfeed) #flota::after{content:"ACORDES";display:block;position:static;transform:none;margin:0;padding:0;background:none;font-size:10px;font-weight:900;letter-spacing:0}
+body:not(.enfeed) #flota{top:calc(4px + env(safe-area-inset-top,0px));right:8px}
+body:not(.enfeed):not(.dem) .top{padding-right:64px;gap:4px}
+#flota::after,body:not(.enfeed) #flota::after{font-size:9px}#flota svg{width:20px;height:20px}#flota,body:not(.enfeed) #flota{gap:1px}
 </style>
 <div class="w"><div class="top"><span class="big" id="tit">Cuatro cuerdas</span><span style="display:flex;gap:8px;align-items:center"><span id="stats"></span><label id="av" tabindex="0" role="button" aria-label="Poner mi foto">🙂<input id="foto" type="file" accept="image/*" hidden></label></span></div><main id="m"></main></div>
 <nav id="nv" aria-label="Pestañas"><button id="n0">Curso</button><button id="n5" aria-label="Esto es demasiao???">Demasiao</button><button id="n1">Canciones</button><button id="n2">Afinador</button><button id="n3">Practicar</button><button id="n4">Ajustes</button></nav>
@@ -294,9 +376,9 @@ const B=(...a)=>()=>board(...a),D=(...c)=>()=>`<div class="diags">${c.map(x=>dia
 const N=[
 {n:"Primeros pasos",d:"Cuerdas, postura, tablatura y tu primera melodía",l:[
  {id:"cuerdas",n:"Las cuerdas",d:"Conoce las cuatro y tócalas en el mástil.",k:"4",s:[
-  p("Hay cuatro cuerdas. De la 4ª a la 1ª son Sol, Do, Mi y La.",B()),
-  p("Ojo: al mirar tu ukelele, la 1ª queda abajo. En este dibujo y en la tablatura, la 1ª va arriba.",B([{s:0,f:0,t:"1"},{s:3,f:0,t:"4"}])),
-  p("Una sorpresa: la 4ª suena aguda, aunque está arriba. Por eso el ukelele suena tan alegre."),
+  p("Este es tu ukelele. Pulsa 1, 2 y 3 para girarlo. Toca una cuerda para oírla.",guiaUke),
+  p("Cuatro cuerdas, cuatro colores. Toca cada una.",guiaColores),
+  p("Sorpresa: la 4ª está arriba en tus manos, pero suena aguda. Por eso el ukelele suena tan alegre.",guiaSonido),
   tp("Toca la 1ª cuerda al aire (La)",[0,0]),tp("Toca la 4ª cuerda al aire (Sol)",[3,0]),tp("Toca la 3ª cuerda al aire (Do)",[2,0]),
   q("De la 4ª a la 1ª, ¿cómo se llaman?",["Sol, Do, Mi, La","La, Mi, Do, Sol","Sol, Mi, Do, La"])]},
  {id:"postura",n:"Postura y dedos",d:"Cómo sujetarlo y qué dedo es cada número.",k:"1·2·3·4",s:[
@@ -969,6 +1051,69 @@ pon("g6",/dos parejas/,()=>rot("Pareja 1")+fila(["ii","IV"],{num:1,frase:1,min:2
 pon("g6",/Desde hoy/,()=>flujo([dib("I",66),"¿Descansa?"],[dib("IV",66),"¿Sale?"],[dib("V",66),"¿Quiere volver?"]));
 const l=GRADOS.find(x=>x.id==="g0"),i=l.s.findIndex(s=>s.y==="gdm"&&s.l[0][1][0]==="#");
 l.s.splice(i,0,{y:"p",t:"Un aviso antes de seguir. Muchas veces, antes del acorde, oirás otros cuatro muy rápidos. No te has equivocado de botón.",g:()=>tren("V")+`<button class="ancho" onclick="trasCasa('V','C',this.closest('.card'))">▶ Probar y mirar las luces</button>`})}
+/* ---------- primera lección: el ukelele entero, el giro y las cuerdas ---------- */
+const CUE=[["1ª","La","#d9481c"],["2ª","Mi","#0d8061"],["3ª","Do","#1f66d1"],["4ª","Sol","#7a3fd0"]];
+function cuerdaSuena(s){pluck(freq(s,0))}
+function dibujoUke(){
+ const TRASTE=n=>74+217*(1-2**(-n/12)), NUT=s=>180+(1.5-s)*8, SIL=s=>180+(1.5-s)*14;
+ /* caja de soprano: hombros, cintura y lóbulo grande */
+ const caja="M180 176C208 176 231 188 231 213C231 231 218 237 218 250C218 265 248 272 248 297C248 329 218 347 180 347C142 347 112 329 112 297C112 272 142 265 142 250C142 237 129 231 129 213C129 188 152 176 180 176Z";
+ const pala="M163 74L160 62C153 48 153 28 157 17Q169 8 180 14Q191 8 203 17C207 28 207 48 200 62L197 74Z";
+ const veta=(x0,x1,y0,y1,n,col,op)=>Array.from({length:n},(_,i)=>{const x=x0+(x1-x0)*(i+.5)/n,w=((i*37)%7)-3;return `<path d="M${x} ${y0}C${x+w} ${y0+(y1-y0)*.33} ${x-w} ${y0+(y1-y0)*.66} ${x+w/2} ${y1}" fill="none" stroke="${col}" stroke-width="${.5+(i*13%5)*.28}" opacity="${op+(i*11%4)*.05}"/>`}).join("");
+ let u=`<defs>
+ <radialGradient id="uk-tapa" cx=".5" cy=".62" r=".72"><stop offset="0" stop-color="#e9a75a"/><stop offset=".55" stop-color="#bd7330"/><stop offset="1" stop-color="#6e3812"/></radialGradient>
+ <linearGradient id="uk-mastil" x1="0" x2="1"><stop offset="0" stop-color="#5a2d12"/><stop offset=".45" stop-color="#a86331"/><stop offset="1" stop-color="#4c250f"/></linearGradient>
+ <linearGradient id="uk-diap" x1="0" x2="1"><stop offset="0" stop-color="#1d0f08"/><stop offset=".5" stop-color="#43261a"/><stop offset="1" stop-color="#1d0f08"/></linearGradient>
+ <linearGradient id="uk-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#b9bcc4"/><stop offset=".7" stop-color="#eef0f4"/><stop offset="1" stop-color="#6b6e76"/></linearGradient>
+ <radialGradient id="uk-boca" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#0b0503"/><stop offset=".75" stop-color="#1c0d06"/><stop offset="1" stop-color="#4a2712"/></radialGradient>
+ <linearGradient id="uk-brillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="uk-recorte"><path d="${caja}"/></clipPath></defs>`;
+ /* sombra y aro (grosor de la caja) */
+ u+=`<path d="${caja}" transform="translate(5 6)" fill="#000" opacity=".18"/><path d="${caja}" transform="translate(2.5 3)" fill="#3f1e0a"/>`;
+ /* tapa con veta, filete y brillo */
+ u+=`<path d="${caja}" fill="url(#uk-tapa)"/><g clip-path="url(#uk-recorte)">${veta(114,246,170,350,34,"#5b2b0a",.14)}${veta(122,238,170,350,13,"#ffd394",.06)}<path d="${caja}" fill="url(#uk-brillo)"/></g>
+ <path d="${caja}" fill="none" stroke="#f4e4c1" stroke-width="3"/><path d="${caja}" fill="none" stroke="#3a1b08" stroke-width=".8" transform="translate(180 261.5) scale(.955 .965) translate(-180 -261.5)"/>`;
+ /* roseta y boca */
+ u+=`<circle cx="180" cy="226" r="28" fill="none" stroke="#3a1b08" stroke-width="1.5"/><circle cx="180" cy="226" r="24.5" fill="none" stroke="#f4e4c1" stroke-width="3.5"/><circle cx="180" cy="226" r="24.5" fill="none" stroke="#2f7f76" stroke-width="2" stroke-dasharray="3 2.2"/><circle cx="180" cy="226" r="19.5" fill="url(#uk-boca)" stroke="#2a1205" stroke-width="1.5"/>`;
+ /* pala y clavijeros */
+ const clav=[[167,33,-1],[167,56,-1],[193,33,1],[193,56,1]];
+ u+=clav.map(([x,y,d])=>`<rect x="${d<0?x-24:x+8}" y="${y-2.5}" width="16" height="5" fill="url(#uk-metal)"/><rect x="${d<0?x-34:x+22}" y="${y-8}" width="12" height="16" rx="6" fill="url(#uk-metal)" stroke="#55585f" stroke-width=".8"/>`).join("");
+ u+=`<path d="${pala}" transform="translate(2 2.5)" fill="#2c1407"/><path d="${pala}" fill="url(#uk-mastil)" stroke="#f4e4c1" stroke-width="1.2"/>`+
+  clav.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.2" fill="url(#uk-metal)" stroke="#44474e" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1.8" fill="#55585f"/>`).join("");
+ /* mástil, diapasón, trastes, marcas y cejuela */
+ const fin=TRASTE(15);
+ u+=`<path d="M163 74L197 74L201 180L159 180Z" fill="url(#uk-mastil)"/><path d="M163.5 74L196.500 74L201.500 ${fin}Q180 ${fin+4} 158.500 ${fin}Z" fill="url(#uk-diap)"/>${veta(166,194,75,fin,7,"#8a5a3c",.12)}`;
+ for(let n=1;n<=15;n++){const y=TRASTE(n),h=16.5+(y-74)/(fin-74)*4.8;u+=`<path d="M${180-h} ${y+.9}H${180+h}" stroke="#000" stroke-width="1.6" opacity=".5"/><path d="M${180-h} ${y}H${180+h}" stroke="url(#uk-metal)" stroke-width="1.5"/><path d="M${180-h} ${y}H${180+h}" stroke="#e8e9ee" stroke-width=".7"/>`}
+ const medio=n=>(TRASTE(n-1)+TRASTE(n))/2;
+ u+=[5,7,10].map(n=>`<circle cx="180" cy="${medio(n)}" r="2.6" fill="#efe7d6"/>`).join("")+[-8,8].map(d=>`<circle cx="${180+d}" cy="${medio(12)}" r="2.3" fill="#efe7d6"/>`).join("")+
+  `<rect x="162.500" y="70.500" width="35" height="4.500" rx="1.500" fill="#fbf5e6" stroke="#8d7a58" stroke-width=".6"/>`;
+ /* puente y selleta */
+ u+=`<path d="M147 291Q180 284 213 291L213 301Q180 308 147 301Z" transform="translate(1.500 2.500)" fill="#000" opacity=".3"/><path d="M147 291Q180 284 213 291L213 301Q180 308 147 301Z" fill="#2c170c" stroke="#6b4128"/><rect x="155" y="289.500" width="50" height="3.500" rx="1.700" fill="#fbf5e6"/>`;
+ /* cuerdas */
+ const post=[[193,56],[193,33],[167,33],[167,56]];
+ u+=CUE.map((c,s)=>{const d=`M${post[s][0]} ${post[s][1]}L${NUT(s)} 73L${SIL(s)} 291L${SIL(s)} 298`,w=[1.1,1.4,1.9,1.3][s];return `<g data-s="${s}" style="cursor:pointer"><path d="${d}" fill="none" stroke="transparent" stroke-width="9"/><path d="${d}" transform="translate(1.800 1)" fill="none" stroke="#000" stroke-width="${w}" opacity=".35"/><path d="${d}" fill="none" stroke="${c[2]}" stroke-width="${w+.7}"/><path d="${d}" fill="none" stroke="#fff" stroke-width=".45" opacity=".8"/><circle cx="${SIL(s)}" cy="298" r="2.200" fill="${c[2]}"/></g>`}).join("");
+ return u}
+function guiaUke(){
+ const u=dibujoUke(), Z=cfg.zurda==="true";
+ const parte=(t,x,y,a,b)=>`<path d="M${a} ${b}L${x<180?x+4:x-4} ${y-4}" stroke="var(--mute)" stroke-width="1" fill="none"/><circle cx="${a}" cy="${b}" r="2" fill="var(--fg)"/><text x="${x}" y="${y}" text-anchor="${x<180?"end":"start"}">${t}</text>`;
+ const partes=parte("clavijas",106,26,135,33)+parte("cabeza",254,22,202,22)+parte("cejuela",106,82,163,73)+parte("trastes",106,126,164,119.5)+parte("mástil",254,142,199,135)+parte("boca",96,212,163,222)+parte("puente",272,322,211,299)+parte("caja",90,336,126,312);
+ const nom=CUE.map((c,s)=>`<g class="nom" data-s="${s}" style="cursor:pointer;--d:${(1.5-s)*15}px"><rect x="302" y="173" width="54" height="14" rx="7" fill="${c[2]}"/><text x="329" y="184" text-anchor="middle" fill="#fff" style="font-size:11px">${c[0]} ${c[1]}</text></g>`).join("");
+ const tabla=CUE.map((c,s)=>`<g data-s="${s}" style="cursor:pointer"><rect x="0" y="${8+s*30}" width="360" height="28" fill="transparent"/><text x="6" y="${27+s*30}" fill="${c[2]}">${c[0]} ${c[1]}</text><path d="M62 ${22+s*30}H354" stroke="${c[2]}" stroke-width="4" stroke-linecap="round"/></g>`).join("");
+ setTimeout(()=>{const d=document.getElementById("guia");if(!d)return;
+  d.querySelectorAll("[data-s]").forEach(x=>x.onclick=()=>cuerdaSuena(+x.dataset.s));
+  d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{d.dataset.p=b.dataset.v;d.querySelectorAll("[data-v]").forEach(o=>o.setAttribute("aria-pressed",o===b))})},0);
+ return `<div id="guia" data-p="1"><div class="pasos">${["De pie","Cogido","En las piernas"].map((t,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${!i}"><b>${i+1}</b>${t}</button>`).join("")}</div>
+ <svg class="uk" viewBox="0 0 360 360" role="img" aria-label="Ukelele entero con sus partes y sus cuatro cuerdas"><g class="piernas" aria-hidden="true">${[0,1].map(i=>`<g transform="${i?"translate(360 0) scale(-1 1)":""}"><path d="M70 122Q70 104 98 104Q128 104 130 124L152 338H60Z" fill="#4f6d8c"/><path d="M99 128L106 332" fill="none" stroke="#e8c27a" stroke-width="1.200" stroke-dasharray="4 4" opacity=".6"/><path d="M82 132Q99 141 116 132" fill="none" stroke="#3a536d" stroke-width="3" stroke-linecap="round"/></g>`).join("")}<text x="180" y="354" text-anchor="middle">tú, mirando desde arriba</text><text x="14" y="92">${Z?"clavijero a tu derecha ▶":"◀ clavijero a tu izquierda"}</text></g><g class="gira">${u}</g><g class="partes">${partes}</g><g class="nombres">${nom}</g></svg>
+ <p class="nota n1">De frente: <b>${Z?"La":"Sol"}</b> a la izquierda, <b>${Z?"Sol":"La"}</b> a la derecha.</p>
+ <p class="nota n2">Cogido para tocar: <b>Sol arriba</b>, cerca de tu cara. <b>La abajo</b>, cerca del suelo.</p>
+ <div class="n3"><p class="nota">Ponlo <b>boca arriba en tus piernas</b>. Como lo ves, así es la tablatura: <b>La arriba</b>, <b>Sol abajo</b>.</p><p class="nota">${Z?"Ojo: la tablatura se lee como siempre, de izquierda a derecha.":"¿Eres zurda? Cámbialo en Ajustes."}</p><svg class="tb" viewBox="0 0 360 128">${tabla}</svg></div></div>`}
+function guiaColores(){setTimeout(()=>document.querySelectorAll(".cuerdon").forEach(b=>b.onclick=()=>cuerdaSuena(+b.dataset.s)),0);
+ const fila=s=>`<button type="button" class="cuerdon" data-s="${s}" style="--c:${CUE[s][2]}"><b>${CUE[s][0]} ${CUE[s][1]}</b><i style="height:${4+s}px"></i><span>▶</span></button>`;
+ return `<p class="nota">⬇ En la tablatura, de arriba abajo:</p>${[0,1,2,3].map(fila).join("")}<div class="dos"><span><b>En tus piernas</b> y en la tablatura: la 1ª (La) arriba</span><span><b>Cogido para tocar:</b> la 1ª está abajo, hacia el suelo</span></div>`}
+function guiaSonido(){const alto={3:67,2:60,1:64,0:69};
+ setTimeout(()=>{const c=document.getElementById("barras");if(!c)return;const uno=b=>{cuerdaSuena(+b.dataset.s);b.classList.add("si");setTimeout(()=>b.classList.remove("si"),420)};
+  c.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>uno(b));document.getElementById("todas").onclick=()=>[3,2,1,0].forEach((s,i)=>setTimeout(()=>{const b=c.querySelector(`[data-s="${s}"]`);if(b&&b.isConnected)uno(b)},i*600))},0);
+ return `<div id="barras">${[3,2,1,0].map(s=>`<button type="button" data-s="${s}" style="--c:${CUE[s][2]};--h:${(alto[s]-54)*11}px"><i></i><b>${CUE[s][1]}</b><small>${CUE[s][0]}</small></button>`).join("")}</div><p class="nota">Barra más alta, sonido más agudo.</p><button class="ancho" type="button" id="todas">▶ Escuchar de la 4ª a la 1ª</button>`}
 /* ================= la cara del profe: la original o la que ponga cada uno ================= */
 const CARA0=CARA,PEG0={...PEG};
 /* marco de 330 x 489. ojo: centro de los ojos; top: coronilla */
@@ -1006,6 +1151,20 @@ function recortar(file,fin){const url=URL.createObjectURL(file),im=new Image();
    let u=l.toDataURL("image/webp",.88);if(!u.startsWith("data:image/webp"))u=l.toDataURL("image/png");try{localStorage.setItem("ukeProfe",u)}catch(e){return fin("No queda sitio en este navegador para guardar la foto.")}ponCara(u);fin()};
   pin()};
  im.src=url}
+/* ---------- grados en las canciones ---------- */
+const TONOCAN={};
+"C:riptide mariposas angeles bamba save rising hallelujah letitbe atreves formentera jack flaca birdsf ophelia blinding lovestory dtmf counting someone besosguerra flowers shivers tomdooley wholeworld rainbow imyours heysoul solsolet gegant joanpetit lluna plou cargol manta tiopep lleo ramonet pollitos elefante boton fray patio llueva lobitos muneca cucu pinpon corro estrellita granja felizcumple cascabel campana nochepaz;G:rigby stand knock zombie perfect quedarte wonder lovemedo granvia beautiful boulevard drivers goodrid breath gaviotas chica submarine together hand obladi cantbuy lether radioactive allofme despacito shallow asitwas stick esquirol principis gracies koales sento mariola;D:horse angeles2 without hotel superestrella twist sun besos eight heyjude letdown octopus onedir photograph quedate tacones bondia mico;A:achy birds rosas blues friends getback help inmylife nadalpot;F:tanina".split(";").forEach(g=>{const [t,l]=g.split(":");l.split(" ").forEach(id=>TONOCAN[id]=t)});
+const SEMI={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
+function gradoDe(c,t){const x=/^([A-G](?:#|b)?)([^/@]*)/.exec(c);if(!x||c.includes("@"))return null;const d=(SEMI[x[1]]-SEMI[t]+12)%12,menor=/^(m(?!aj)|dim)/.test(x[2]);
+ let r=["I","♭II","II","♭III","III","IV","♭V","V","♭VI","VI","♭VII","VII"][d];if(menor)r=r.toLowerCase();return {base:r,txt:r+(menor?x[2].slice(1):x[2])}}
+function tonoDe(s){if(TONOCAN[s.id])return {t:TONOCAN[s.id]};const ac=s.s.flatMap(q=>q[1].trim().split(/\s+/).map(c=>c.replace(/:\d+$/,"")));
+ let mejor="C",n=-1;for(const t of ["C","G","D","A","E","F","Bb","Eb","B","F#","Ab","Db"]){const v=ac.reduce((a,c)=>{const g=gradoDe(c,t);return a+(g&&GR[g.base]?2:0)},0)+[ac[0],ac[ac.length-1]].filter(c=>["I","vi"].includes(gradoDe(c,t)?.base)).length;if(v>n){n=v;mejor=t}}
+ return {t:mejor,estimado:true}}
+function gchico(o,c){if(!o.tono)return"";const g=gradoDe(c,o.tono.t);if(!g)return"";const G=GR[g.base];return `<small class="gr"${G?` style="background:${G[1]};color:${G[2]}"`:""}>${g.txt}</small>`}
+function gpie(o,c){if(!o.tono)return"";const g=gradoDe(c,o.tono.t);if(!g)return"";return `<div class="gpie">${gchico(o,c)} ${GR[g.base]?GR[g.base][0]:"De visita: no es de la familia"}</div>`}
+function gleyenda(o,lista){if(!o.tono)return"";const vistos=new Map();lista.forEach(([c])=>{const g=gradoDe(c,o.tono.t);if(g&&!vistos.has(g.base))vistos.set(g.base,c)});const k=o.tono.t;
+ return `<div class="metodo"><h3>El método: grados y sensaciones</h3><p>Familia de <b>${RAIZ[k[0]]}${k.slice(1)} mayor</b>${o.tono.estimado?" (calculada, puede fallar)":""}. El número dice qué papel hace cada acorde.</p>${[...vistos].map(([b,c])=>{const mia=st.sen?.[b];return `<div class="fg">${gchico(o,c)}<span>${GR[b]?GR[b][0]:"De visita: no es de la familia"}${mia?` <em>· tú: ${esc(mia)}</em>`:""}</span></div>`}).join("")}<p>Cambia de canción: el mismo número da la misma sensación.</p>${document.querySelector(".cab")?"":`<button type="button" class="ancho" data-metodo>Ver el método</button>`}</div>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-metodo]")){para();go(5)}});
 /* ---------- avisos de error visibles ---------- */
 function fallo(t){let e=$("err");if(!e){e=document.createElement("div");e.id="err";e.setAttribute("role","alert");document.body.append(e);e.onclick=()=>e.remove()}e.textContent="Error: "+t+" (haz una captura y toca para cerrar)"}
 addEventListener("error",e=>e.message&&fallo(e.message+" · "+(e.lineno||"")));
@@ -1040,7 +1199,7 @@ const sano=(o,F,V)=>Object.fromEntries(Object.keys(F).map(k=>[k,V[k]?V[k].some(x
 const carga=(o,F,V)=>{const x=sano(o,F,V);if(o?.mio)x.mio=sano(o.mio,F,V);return x};
 let cfg=carga(lee("ukeCfg",{}),C0,CO),cfd=carga(lee("ukeCfgD",{}),D0,DO);
 const tintaDe=c=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.2?"#10262c":"#ffffff"};
-function aplicar(){const y=root.style,b=document.body,dem=b.classList.contains("dem"),e=ESTILOS[dem&&cfd.letra!=="igual"?cfd.letra:cfg.estilo],q=dem&&cfd.esq!=="igual"?cfd.esq:cfg.esq;
+function aplicar(){const y=root.style,b=document.body,zz=b.classList.toggle("zurda",cfg.zurda==="true"),dem=b.classList.contains("dem"),e=ESTILOS[dem&&cfd.letra!=="igual"?cfd.letra:cfg.estilo],q=dem&&cfd.esq!=="igual"?cfd.esq:cfg.esq;
  y.setProperty("--acc",cfg.color);y.setProperty("--on",tintaDe(cfg.color));y.setProperty("--r",{auto:e[1],recta:"4px",suave:"16px",redonda:"28px"}[q]);y.setProperty("--ft",e[2]+",system-ui,sans-serif");y.setProperty("--tx",e[3]+",system-ui,sans-serif");
  y.setProperty("--marca",cfd.marca);y.setProperty("--onm",tintaDe(cfd.marca)==="#ffffff"||cfd.marca==="#ff3b5c"?"#ffffff":"#10262c");y.setProperty("--zo",cfg.talla*(e===ESTILOS.cuaderno?1.07:1));
  const base=cfg.tema==="auto"?hostTheme:cfg.tema,t=dem&&cfd.fondo==="papel"?"light":dem&&/noche|negro/.test(cfd.fondo)?"dark":base;t?root.dataset.theme=t:delete root.dataset.theme;
@@ -1132,8 +1291,8 @@ function transp(c,n){return c.replace(/^([A-G])(#|b)?|\/([A-G])(#|b)?$/g,x=>{con
 const tira=r=>`<div class="tira" aria-label="Rasgueo">${[...r].map((x,i)=>`<span data-p="${i}">${({D:"↓",U:"↑",x:"✕",".":"·"})[x]}<small>${r.length===6?i+1:i%2?"y":i/2+1}</small></span>`).join("")}</div>`;
 /* reproductor de progresiones. o: {seqs:[[nombre,"Am G:4"]],rit,bpm,capo} */
 function toca(caja,o){let si=0,rk=o.rit,modo=o.modo||"todo",bpm=o.bpm,lista;const prep=()=>{const L=RIT[rk][1].length;lista=o.seqs[si][1].trim().split(/\s+/).flatMap(x=>{const i=x.lastIndexOf(":"),c=i>0?x.slice(0,i):x,n=i>0&&+x.slice(i+1)?+x.slice(i+1):L;return [[c,n]]})};
- const un=()=>{prep();const a0=lista[0][0],a1=(lista[1]||lista[0])[0];caja.innerHTML=`${o.seqs.length>1?`<div class="opt">${o.seqs.map((s,i)=>`<button data-q="${i}" aria-pressed="${i===si}">${esc(s[0])}</button>`).join("")}</div>`:`<small>${esc(o.seqs[0][0])}</small>`}<div class="acs">${lista.map(([c],i)=>`<span data-c="${i}">${esc(nm(c))}</span>`).join("")}</div><div class="dosac"><div data-z="a">${diag(a0)}</div><div class="sig"><small>Después</small><div data-z="b">${diag(a1)}</div></div></div><div data-z="r">${tira(RIT[rk][1])}</div>
-  <label class="ctl">Tempo<input type="range" min="40" max="140" value="${bpm}" data-z="v"><output>${bpm} ppm</output></label><div class="opt" style="margin-top:10px">${[["todo","Con ukelele"],["met","Solo metrónomo"]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${modo===k}">${n}</button>`).join("")}</div><label class="campo">Rasgueo<select data-z="s">${Object.entries(RIT).map(([k,v])=>`<option value="${k}" ${k===rk?"selected":""}>${v[0]}</option>`).join("")}</select></label><button class="p" data-z="go">Tocar</button>`;
+ const un=()=>{prep();const a0=lista[0][0],a1=(lista[1]||lista[0])[0];caja.innerHTML=`${o.seqs.length>1?`<div class="opt">${o.seqs.map((s,i)=>`<button data-q="${i}" aria-pressed="${i===si}">${esc(s[0])}</button>`).join("")}</div>`:`<small>${esc(o.seqs[0][0])}</small>`}<div class="acs">${lista.map(([c],i)=>`<span data-c="${i}">${esc(nm(c))}${gchico(o,c)}</span>`).join("")}</div><div class="dosac"><div data-z="a">${diag(a0)}${gpie(o,a0)}</div><div class="sig"><small>Después</small><div data-z="b">${diag(a1)}${gpie(o,a1)}</div></div></div><div data-z="r">${tira(RIT[rk][1])}</div>
+  <label class="ctl">Tempo<input type="range" min="40" max="140" value="${bpm}" data-z="v"><output>${bpm} ppm</output></label><div class="opt" style="margin-top:10px">${[["todo","Con ukelele"],["met","Solo metrónomo"]].map(([k,n])=>`<button data-m="${k}" aria-pressed="${modo===k}">${n}</button>`).join("")}</div><label class="campo">Rasgueo<select data-z="s">${Object.entries(RIT).map(([k,v])=>`<option value="${k}" ${k===rk?"selected":""}>${v[0]}</option>`).join("")}</select></label><button class="p" data-z="go">Tocar</button>${gleyenda(o,lista)}`;
   const z=k=>caja.querySelector(`[data-z="${k}"]`);
   z("v").oninput=e=>{bpm=+e.target.value;if(seq)seq.bpm=bpm;caja.querySelector("output").textContent=bpm+" ppm"};
   caja.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{modo=b.dataset.m;caja.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
@@ -1142,7 +1301,7 @@ function toca(caja,o){let si=0,rk=o.rit,modo=o.modo||"todo",bpm=o.bpm,lista;cons
    z("go").textContent="Parar";let ult=-1;
    reloj(bpm,(k,t)=>{const pul=R===6?k%3===0:k%2===0;if(k<pre){if(pul)clic(t,k===0);return}const [i,q]=don(k),x=r[(k-pre)%R];if(modo==="met"){if(pul)clic(t,(k-pre)%R===0);return}
      if(q===0&&x!=="D")acorde(lista[i][0],t,"D",o.capo||0,.2);if(x==="D"||x==="U")acorde(lista[i][0],t,x,o.capo||0,(k-pre)%R===0?.34:.24);if(x==="x")acorde(lista[i][0],t,"D",o.capo||0,.16,.03,.004);if((k-pre)%R===0)clic(t,true)},
-    k=>{if(!z("go"))return;if(k<pre){z("go").textContent=R===6?"Prepárate: "+(k+1):"Prepárate: "+(Math.floor(k/2)+1);return}if(k===pre)z("go").textContent="Parar";const [i]=don(k);caja.querySelectorAll("[data-p]").forEach((e,j)=>e.classList.toggle("on",j===(k-pre)%R));if(i!==ult){ult=i;caja.querySelectorAll("[data-c]").forEach((e,j)=>e.classList.toggle("on",j===i));z("a").innerHTML=diag(lista[i][0]);z("b").innerHTML=diag(lista[(i+1)%lista.length][0])}})}};
+    k=>{if(!z("go"))return;if(k<pre){z("go").textContent=R===6?"Prepárate: "+(k+1):"Prepárate: "+(Math.floor(k/2)+1);return}if(k===pre)z("go").textContent="Parar";const [i]=don(k);caja.querySelectorAll("[data-p]").forEach((e,j)=>e.classList.toggle("on",j===(k-pre)%R));if(i!==ult){ult=i;caja.querySelectorAll("[data-c]").forEach((e,j)=>e.classList.toggle("on",j===i));const sg=lista[(i+1)%lista.length][0];z("a").innerHTML=diag(lista[i][0])+gpie(o,lista[i][0]);z("b").innerHTML=diag(sg)+gpie(o,sg)}})}};
  un()}
 function acordeUI(caja,c,fin){const v=voces(c);let k=0;caja.innerHTML=`${diag(c,true)}<p>${dedos(c)}</p><div class="row"><button data-z="o">Oír acorde</button><button data-z="n">Nota a nota</button></div><button class="ancho" data-z="m">Comprobar con el micro</button><div class="cuerdas" hidden>${v.map(([s])=>`<span data-u>${s+1}ª</span>`).join("")}</div><div class="msg" aria-live="polite"></div><button class="p" data-z="y">${st.ac[c]?"Practicado ✓ · Seguir":"Ya me suena limpio"}</button>`;
  const z=x=>caja.querySelector(`[data-z="${x}"]`),msg=caja.querySelector(".msg"),cu=caja.querySelector(".cuerdas"),un=[...cu.children];z("o").onclick=()=>{stopMic();acorde(c)};z("n").onclick=()=>{stopMic();acorde(c,0,"D",0,.5,2.2,.45)};
@@ -1302,7 +1461,7 @@ function win(l,errs){corta();const first=!l.libre&&!st.done.includes(l.id),pts=f
  for(let k=0;k<50;k++){const c=document.createElement("i");c.className="conf";c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360} 85% 58%);animation-delay:${Math.random()*.6}s`;document.body.append(c);setTimeout(()=>c.remove(),3000)}}
 /* ---------- canciones ---------- */
 const epoca=e=>!e?"":e>=2020?"Años 2020":e>=2010?"Años 2010":e>=2000?"Años 2000":e>=1990?"Años 90":e>=1980?"Años 80":"Clásico";
-function cancionUI(caja,s){const u=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.t+" "+(s.a||"")+q);caja.innerHTML=`<h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.e?" · "+epoca(s.e):""}${s.capo?` · cejilla en el traste ${+s.capo}`:" · sin cejilla"}</small>${s.n?`<div class="profe"><img src="${CARA}" alt=""><span>${esc(s.n)}</span></div>`:""}<div></div>${s.letra?`<pre class="letra">${esc(s.letra)}</pre>`:""}<p><a href="${u("")}" target="_blank" rel="noopener">Escuchar en YouTube</a></p>${s.cu?`<div class="sabias"><b>¿Sabías que…?</b><p>${s.cu}</p></div>`:""}`;toca(caja.children[s.n?3:2],{seqs:s.s,rit:s.rit,bpm:s.bpm,capo:+s.capo||0})}
+function cancionUI(caja,s){const u=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(s.t+" "+(s.a||"")+q);caja.innerHTML=`<h2>${esc(s.t)}</h2><small>${esc(s.a)}${s.e?" · "+epoca(s.e):""}${s.capo?` · cejilla en el traste ${+s.capo}`:" · sin cejilla"}</small>${s.n?`<div class="profe"><img src="${CARA}" alt=""><span>${esc(s.n)}</span></div>`:""}<div></div>${s.letra?`<pre class="letra">${esc(s.letra)}</pre>`:""}<p><a href="${u("")}" target="_blank" rel="noopener">Escuchar en YouTube</a></p>${s.cu?`<div class="sabias"><b>¿Sabías que…?</b><p>${s.cu}</p></div>`:""}`;toca(caja.children[s.n?3:2],{seqs:s.s,rit:s.rit,bpm:s.bpm,capo:+s.capo||0,tono:tonoDe(s)})}
 const sabe=s=>[...new Set(s.s.flatMap(x=>x[1].split(/\s+/).map(y=>y.replace(/:\d+$/,""))))].filter(c=>!st.ac[c]);
 let filtro="infantil";
 function canciones(){const mk=(s,k)=>{const f=sabe(s);return `<button data-c="${k}"><span>${esc(s.t)}<small>${esc(s.a)}${s.e?" · "+epoca(s.e):""}</small></span><span class="fin2">${st.can[s.id]?"✓ tocada<br>":""}${f.length?(f.length>1?"te faltan ":"te falta ")+f.length:"la puedes tocar"}</span></button>`};
@@ -1413,9 +1572,9 @@ function editor(q){const D=q==="d",F=D?D0:C0,V=D?DO:CO,X=()=>D?cfd:cfg,E=EST[q],
  <div class="card"><h2>Retócalo</h2>${D?color("marca","Color del rótulo",MARC)+fila("fondo","Fondo")+fila("boton","Botones")+fila("letra","Letra")+fila("esq","Esquinas")+fila("luz","Color al sonar","Cuánto se tiñe la pantalla con cada acorde.")+`<button class="ancho" data-z="luz">▶ Ver los seis colores</button>`:color("color","Color principal",COLS)+fila("tema","Fondo")+fila("estilo","Letra")+fila("esq","Esquinas")+fila("portada","Portada de las lecciones")}</div>${D?"":`<div class="card" id="tuprofe"><h2>La cara de la profe</h2><p>Pon la foto que quieras: tú, un amigo, tu perro… Se queda solo en este dispositivo.</p><div class="msg" id="fcm" aria-live="polite"></div><button class="p" data-z="cara">${propia?"Poner otra foto":"Cambiar la cara"}</button>${propia?`<button class="ancho" data-z="orig">Volver a la cara original</button>`:""}<input type="file" id="fca" accept="image/*" hidden></div>`}`,
  ()=>D?`<div class="card"><h2>Cómo suena</h2>${fila("camino","Camino a casa","Lo que suena antes de cada acorde. Sin él es más difícil: tu oído no sabe dónde está la casa. En los ejercicios siempre suena, al menos, la casa.")}${fila("ritmo","Velocidad del camino")}<p class="ay" style="margin-top:12px">El volumen se cambia en los Ajustes del curso.</p></div>
  <div class="card"><h2>Qué ves</h2>${fila("modo","Recuadros","Con qué empiezan las láminas y las fichas. Dentro puedes cambiarlo.")}${fila("entrada","Pantalla de entrada")}<button class="ancho" data-z="tel">Ver la entrada</button></div>`
- :`<div class="card"><h2>Leer y escuchar</h2>${fila("talla","Tamaño del texto")}${fila("vol","Volumen del ukelele")}${fila("zurda","Diagramas de acordes")}</div>
+ :`<div class="card"><h2>Leer y escuchar</h2>${fila("talla","Tamaño del texto")}${fila("vol","Volumen del ukelele")}${fila("zurda","¿Diestra o zurda?","Cambia el mástil, los diagramas y las explicaciones.")}</div>
  <div class="card"><h2>Tu práctica</h2>${fila("meta","Objetivo de cada día")}${fila("frases","Frases de ánimo")}</div>`,
- ()=>`<div class="card"><h2>Tu progreso</h2><p>Se guarda solo en este navegador. Haz una copia para no perderlo o para pasarlo a otro dispositivo. Incluye tus estilos.</p><button class="p" id="ex">Guardar copia</button><div class="row" style="margin-top:10px"><button id="cp">Copiar texto</button><button id="im">Recuperar copia</button></div><input type="file" id="fi" accept=".json,.txt,application/json,text/plain" hidden><label class="campo">O pega aquí el texto de la copia<textarea id="ta"></textarea></label><button class="ancho" id="pg">Recuperar del texto</button><div class="msg" id="fb2" aria-live="polite"></div></div>`];
+ ()=>`<div class="card"><h2>Tu progreso</h2><p>Se guarda solo en este navegador. Haz una copia para no perderlo o para pasarlo a otro dispositivo. Incluye tus estilos.</p><button class="p" id="ex">Guardar copia</button><div class="row" style="margin-top:10px"><button id="cp">Copiar texto</button><button id="im">Recuperar copia</button></div><input type="file" id="fi" accept=".json,.txt,application/json,text/plain" hidden><label class="campo">O pega aquí el texto de la copia<textarea id="ta"></textarea></label><button class="ancho" id="pg">Recuperar del texto</button><div class="msg" id="fb2" aria-live="polite"></div></div>${panico()}`];
  m.innerHTML=`<div class="opt etabs" role="group" aria-label="Partes del editor">${["Estilo","Configurar",...(D?[]:["Progreso"])].map((n,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${n}</button>`).join("")}</div>${tab<2?previa(D,tab):""}${T[tab]()}`;
  m.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{D?dtabE=+b.dataset.t:etab=+b.dataset.t;para();editor(q);window.scrollTo(0,0)});
  m.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const {k,v}=b.dataset;para();pone({[k]:v});muestraYa(D,k,v)});
@@ -1441,4 +1600,68 @@ $("foto").onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new
  const pon_=()=>{if(!puesto&&!portada())try{history.pushState({u:1},"");puesto=true}catch(e){}};
  new MutationObserver(pon_).observe(m,{childList:true});
  addEventListener("popstate",()=>{puesto=false;if(portada()){history.back();return}const b=$("atras");b?b.click():go(0);pon_()})}
+/* ---------- botón del pánico: empezar de cero ---------- */
+let cierraTapa=0;
+function panico(){return `<div class="card panico"><h2>Empezar de cero</h2><p class="nota">1. Abre la tapa. 2. Pulsa el botón rojo. 3. Confirma.</p>
+<div class="caja"><button type="button" id="rojo" disabled aria-label="Borrar mi progreso">RESET</button>
+<button type="button" id="tapa" aria-label="Abrir la tapa"><span>LEVANTAR TAPA</span></button></div></div>`}
+function cierra(){clearTimeout(cierraTapa);const t=document.getElementById("tapa"),r=document.getElementById("rojo");if(t)t.classList.remove("abierta");if(r)r.disabled=true}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("#tapa");
+ if(t){t.classList.add("abierta");const r=document.getElementById("rojo");r.disabled=false;clearTimeout(cierraTapa);cierraTapa=setTimeout(cierra,2000);return}
+ if(e.target.closest("#rojo")){cierra();avisoBorrar()}});
+function avisoBorrar(){const d=document.createElement("dialog");d.id="borrar";
+ d.innerHTML=`<h2>⚠️ ¿Seguro?</h2><p><b>Todo tu progreso se borrará</b> y empezarás desde el principio: niveles, puntos, racha y marcas.</p><p>Tus canciones, tu foto y tus estilos se quedan.</p><p>Solo lo recuperarás si antes guardaste una copia.</p><button type="button" class="p" data-no autofocus>No, volver</button><button type="button" class="ancho" data-si>Sí, borrar y empezar</button>`;
+ document.body.append(d);d.addEventListener("close",()=>d.remove());
+ d.querySelector("[data-no]").onclick=()=>d.close();
+ d.querySelector("[data-si]").onclick=()=>{st={mias:st.mias||[]};save();location.reload()};
+ d.showModal()}
+/* ---------- zurda: cambia de mano los textos (el dibujo se refleja con CSS) ---------- */
+const MANOS=[["Mano izquierda","Mano derecha"],["mano izquierda","mano derecha"],["antebrazo derecho","antebrazo izquierdo"],["pulgar izquierdo","pulgar derecho"],["4ª cuerda a la izquierda y la 1ª a la derecha","4ª cuerda a la derecha y la 1ª a la izquierda"],["trozo de la izquierda","trozo de la derecha"],["más a la derecha","más a la izquierda"]];
+const CAMBIO=new Map(MANOS.flatMap(([a,b])=>[[a,b],[b,a]])),BUSCA=new RegExp([...CAMBIO.keys()].sort((a,b)=>b.length-a.length).join("|"),"g"),HECHO=new WeakSet();
+function deMano(n){if(cfg.zurda!=="true")return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t=n.nodeType===3?n:w.nextNode();
+ for(;t;t=w.nextNode()){if(HECHO.has(t)||t.parentNode?.nodeName==="SCRIPT"||t.parentNode?.nodeName==="STYLE")continue;HECHO.add(t);const v=t.nodeValue.replace(BUSCA,m=>CAMBIO.get(m));if(v!==t.nodeValue)t.nodeValue=v}}
+new MutationObserver(l=>l.forEach(m=>m.addedNodes.forEach(deMano))).observe(document.body||document.documentElement,{childList:true,subtree:true});
+deMano(document.body||document.documentElement);
+/* ---------- acordes: pestaña y botón flotante ---------- */
+const CUERDAS=CH.C[0].length,ACRZ=["C","C#","D","Eb","E","F","F#","G","G#","A","Bb","B"],SEMIS={C:0,"C#":1,D:2,Eb:3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,Bb:10,B:11};
+const ACTIPOS=[["","Mayor",[0,4,7]],["m","Menor",[0,3,7]],["7","Séptima",[0,4,7,10]],["m7","Menor séptima",[0,3,7,10]],["maj7","Mayor séptima",[0,4,7,11]],["sus4","Sus4",[0,5,7]],["sus2","Sus2",[0,2,7]]];
+const b36=a=>a.map(f=>f<0?"x":f.toString(36)).join("");
+function dedosAuto(tr){const d=tr.map(()=>0),pos=tr.filter(f=>f>0);if(!pos.length)return d.join("");const min=Math.min(...pos),cej=!tr.includes(0)&&tr.filter(f=>f===min).length>1;let n=1;
+ if(cej){tr.forEach((f,i)=>{if(f===min)d[i]=1});n=2}
+ tr.map((f,i)=>[f,i]).filter(([f])=>f>0&&!(cej&&f===min)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).forEach(([,i])=>d[i]=Math.min(n++,4));return d.join("")}
+/* ukelele: busca la postura más cómoda que tenga todas las notas */
+function buscaUke(r,iv){const AL=[7,0,4,9],quiero=iv.map(i=>(SEMIS[r]+i)%12);let mejor,pt=1e9;
+ for(let n=0;n<10000;n++){const tr=[n%10,(n/10|0)%10,(n/100|0)%10,(n/1000|0)%10],hay=tr.map((f,i)=>(AL[i]+f)%12);if(hay.some(x=>!quiero.includes(x))||quiero.some(x=>!hay.includes(x)))continue;
+  const pos=tr.filter(f=>f>0),mx=Math.max(...tr),mn=pos.length?Math.min(...pos):0,dd=dedosAuto(tr),cej=!tr.includes(0)&&tr.filter(f=>f===mn).length>1,usa=cej?1+pos.filter(f=>f>mn).length:pos.length;
+  if(pos.length&&mx-mn>3||usa>4)continue;const v=mx*4+tr.reduce((a,b)=>a+b,0)+usa*2;if(v<pt){pt=v;mejor=[b36(tr),dd]}}
+ return mejor}
+/* guitarra: formas de cejilla con la fundamental en 6ª o en 5ª */
+const FE={"":["022100","134211"],m:["022000","134111"],"7":["020100","131211"],m7:["020000","131111"],maj7:["021100","142311"],sus4:["022200","123411"]};
+const FA={"":["x02220","012341"],m:["x02210","013421"],"7":["x02020","013141"],m7:["x02010","013121"],maj7:["x02120","013241"],sus4:["x02230","012341"],sus2:["x02200","013411"]};
+function buscaGuitarra(r,t){const op=[[FE[t],(SEMIS[r]-4+12)%12],[FA[t],(SEMIS[r]-9+12)%12]].filter(x=>x[0]).sort((a,b)=>a[1]-b[1])[0],[[f,d],n]=op,tr=[...f].map(c=>c==="x"?-1:+c+n);
+ return [b36(tr),n?d:dedosAuto(tr)]}
+function asegura(r,t,iv){const c=r+t;if(!CH[c]){const x=CUERDAS===4?buscaUke(r,iv):buscaGuitarra(r,t);if(x)CH[c]=x}return CH[c]?c:null}
+const ACBASICOS=CUERDAS===4?[["Los cuatro primeros",["C","Am","F","G7"]],["Los siguientes",["G","A","D","Dm","Em","E7"]]]:[["Los primeros",["Em","Am","E","A","D"]],["Los siguientes",["C","G","Dm","F"]]];
+const ACFAM={C:["C","Dm","Em","F","G","Am"],G:["G","Am","Bm","C","D","Em"],D:["D","Em","F#m","G","A","Bm"],A:["A","Bm","C#m","D","E","F#m"],F:["F","Gm","Am","Bb","C","Dm"]};
+let avista="basicos",araiz="C",afam="C";
+const acnota=r=>RAIZ[r[0]]+r.slice(1);
+function pintaAcordes(caja){
+ const tarjeta=(c,extra="")=>`<button type="button" class="aco" data-ac="${c}">${diag(c)}${extra}</button>`,chips=(l,sel,k)=>`<div class="chips">${l.map(r=>`<button type="button" data-${k}="${r}" aria-pressed="${r===sel}">${acnota(r)}</button>`).join("")}</div>`;
+ let h=`<div class="opt rj3">${[["basicos","Básicos"],["todos","Todos"],["familia","Por familia"]].map(([k,n])=>`<button type="button" data-vista="${k}" aria-pressed="${avista===k}">${n}</button>`).join("")}</div>`;
+ if(avista==="basicos")h+=ACBASICOS.map(([t,l])=>`<h3>${t}</h3><div class="rej">${l.map(c=>tarjeta(c)).join("")}</div>`).join("")+`<button type="button" class="ancho" data-vista="todos">Ver todos los acordes</button>`;
+ else if(avista==="todos")h+=chips(ACRZ,araiz,"raiz")+`<div class="rej">${ACTIPOS.map(([t,n,iv])=>{const c=asegura(araiz,t,iv);return c?tarjeta(c):""}).join("")}</div>`;
+ else h+=chips(Object.keys(ACFAM),afam,"fam")+`<div class="rej">${ACFAM[afam].map((c,i)=>{const m=c.endsWith("m"),r=m?c.slice(0,-1):c,x=asegura(r,m?"m":"",m?[0,3,7]:[0,4,7]),g=GO[i];return tarjeta(x,`<span class="gpie"><small class="gr" style="background:${GR[g][1]};color:${GR[g][2]}">${g}</small><br>${GR[g][0]}</span>`)}).join("")}</div>`;
+ caja.innerHTML=h+`<p class="nota dedo" aria-live="polite">Toca un acorde para oírlo y ver los dedos.</p>`;
+ const de=f=>{f();pintaAcordes(caja)};
+ caja.querySelectorAll("[data-vista]").forEach(b=>b.onclick=()=>de(()=>avista=b.dataset.vista));
+ caja.querySelectorAll("[data-raiz]").forEach(b=>b.onclick=()=>de(()=>araiz=b.dataset.raiz));
+ caja.querySelectorAll("[data-fam]").forEach(b=>b.onclick=()=>de(()=>afam=b.dataset.fam));
+ caja.querySelectorAll("[data-ac]").forEach(b=>b.onclick=()=>{const c=b.dataset.ac;acorde(c);caja.querySelectorAll(".aco").forEach(x=>x.classList.toggle("on",x===b));caja.querySelector(".dedo").innerHTML=`<b>${es(c)}.</b> ${dedos(c)||"Sin dedos: cuerdas al aire."}`})}
+const ACICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14M5 4v16M9.700 4v16M14.300 4v16M19 4v16M5 10h14M5 15h14M5 20h14"/><circle cx="9.700" cy="12.500" r="1.600" fill="currentColor"/><circle cx="14.300" cy="7" r="1.600" fill="currentColor"/></svg>';
+{const nav=$("nv"),b=document.createElement("button");b.id="n6";b.innerHTML=ACICO+"Acordes";nav.insertBefore(b,$("n2"));
+ b.onclick=()=>{corta();demo(false);view=6;[0,1,2,3,4,5].forEach(i=>$("n"+i).setAttribute("aria-current",false));b.setAttribute("aria-current",true);m.innerHTML=`<div class="card"><h2>Acordes</h2><div></div></div>`;pintaAcordes(m.firstChild.lastChild);window.scrollTo(0,0)};
+ nav.addEventListener("click",e=>{const x=e.target.closest("button");if(x&&x!==b)b.setAttribute("aria-current",false)});
+ const f=document.createElement("button");f.type="button";f.id="flota";f.setAttribute("aria-label","Ver acordes");f.innerHTML=ACICO;document.body.append(f);
+ f.onclick=()=>{const d=document.createElement("dialog");d.id="hoja";d.innerHTML=`<div class="hcab"><h2>Acordes</h2><button type="button" aria-label="Cerrar">✕</button></div><div></div>`;document.body.append(d);d.querySelector(".hcab button").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.onclick=e=>{if(e.target===d)d.close()};pintaAcordes(d.lastChild);d.showModal()}}
 </script>
