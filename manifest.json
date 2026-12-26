@@ -1,0 +1,29 @@
+{
+ "id": "/ukelele/",
+ "name": "Cuatro cuerdas",
+ "short_name": "Ukelele",
+ "lang": "es",
+ "start_url": "/ukelele/",
+ "scope": "/ukelele/",
+ "display": "standalone",
+ "background_color": "#effbf9",
+ "theme_color": "#effbf9",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
