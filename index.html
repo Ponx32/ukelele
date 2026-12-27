@@ -286,21 +286,44 @@ body:has(#n6[aria-current="true"]) #flota,body:has(dialog[open]) #flota{display:
 .chips [aria-pressed="true"]{background:var(--acc);color:var(--on)}
 .dedo{position:sticky;bottom:0;background:var(--card);padding:8px 0;margin-bottom:0}
 #hoja .dedo{bottom:-14px;padding-bottom:16px;border-top:1px solid var(--line)}
-/* botón de acordes: arriba a la derecha y resaltado */
-#flota{top:calc(128px + env(safe-area-inset-top,0px));bottom:auto;right:14px;width:56px;height:56px;background:#ff4f64;color:#fff;border:3px solid #fff;box-shadow:0 6px 18px #0006;animation:latido 2s ease-out infinite}
-#flota::after{content:"Acordes";position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:#ff4f64;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:4px 7px;border-radius:99px}
-@keyframes latido{0%{box-shadow:0 6px 18px #0006,0 0 0 0 #ff4f64cc}70%,100%{box-shadow:0 6px 18px #0006,0 0 0 14px #ff4f6400}}
-@media (prefers-reduced-motion:reduce){#flota{animation:none;box-shadow:0 6px 18px #0006,0 0 0 5px #ff4f6466}}
-body:not(.enfeed) #flota{top:calc(8px + env(safe-area-inset-top,0px));width:46px;height:46px}
-body:not(.enfeed) #flota::after{display:none}
-body:not(.enfeed):not(.dem) .top{padding-right:54px}
-/* la palabra ACORDES dentro del círculo, en todas las pantallas */
-#flota,body:not(.enfeed) #flota{width:64px;height:64px;flex-direction:column;gap:2px}
-#flota svg{width:22px;height:22px}
-#flota::after,body:not(.enfeed) #flota::after{content:"ACORDES";display:block;position:static;transform:none;margin:0;padding:0;background:none;font-size:10px;font-weight:900;letter-spacing:0}
-body:not(.enfeed) #flota{top:calc(4px + env(safe-area-inset-top,0px));right:8px}
-body:not(.enfeed):not(.dem) .top{padding-right:64px;gap:4px}
-#flota::after,body:not(.enfeed) #flota::after{font-size:9px}#flota svg{width:20px;height:20px}#flota,body:not(.enfeed) #flota{gap:1px}
+/* botón de acordes: una púa, sin reborde ni latido */
+#flota,body:not(.enfeed) #flota{position:fixed;width:56px;height:62px;border:0;border-radius:0;background:none;box-shadow:none;animation:none;padding:0 0 10px;flex-direction:column;gap:1px;color:var(--on);rotate:9deg;filter:drop-shadow(0 4px 6px #0004);isolation:isolate;transition:opacity .25s,translate .25s}
+#flota::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 60%);clip-path:path("M28 61C19 56 2 35 2 20C2 7 14 1 28 1s26 6 26 19C54 35 37 56 28 61Z")}
+#flota::after,body:not(.enfeed) #flota::after{content:"ACORDES";display:block;position:static;transform:none;margin:0;padding:0;background:none;color:inherit;font-size:8.5px;font-weight:900;line-height:1.2}
+#flota svg{width:19px;height:19px}
+body.enfeed #flota{color:color-mix(in srgb,var(--fondo,#0a6b73) 45%,#000);background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}
+body.enfeed #flota::before{background:linear-gradient(155deg,#fff,color-mix(in srgb,var(--fondo,#2cc) 18%,#fff))}
+#flota:active{scale:.92}
+body.moviendo #flota{opacity:.35;translate:16px 0}
+body:not(.enfeed) #flota{top:calc(4px + env(safe-area-inset-top,0px));right:9px;width:56px}
+body:not(.enfeed):not(.dem) .top{padding-right:62px}
+/* barra de pestañas: fondo oscuro teñido con el color del estilo */
+nav#nv,nav#nd{background:color-mix(in srgb,var(--acc) 24%,#0b1b21);border-top:3px solid var(--acc);border-radius:18px 18px 0 0}
+nav#nv button,nav#nd button{color:#d5e6ea}
+nav#nv button[aria-current="true"],nav#nd button[aria-current="true"]{background:var(--acc);color:var(--on);border-radius:12px}
+nav#nv #n5:not([aria-current="true"]){color:#ffd84a}
+body.enfeed nav#nv{border-radius:0}body.enfeed .feed{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+body.enfeed #flota{top:calc(126px + env(safe-area-inset-top,0px));bottom:auto;right:11px}
+body:not(.enfeed) #flota{bottom:auto}
+#flota::after,body:not(.enfeed) #flota::after{font-size:8px;letter-spacing:-.01em}
+#flota svg{width:17px;height:17px}
+/* en ukelele, el botón es un ukelele en miniatura */
+#flota,body:not(.enfeed) #flota,body.enfeed #flota{width:58px;height:76px;padding:0 0 11px;justify-content:flex-end;--boca:color-mix(in srgb,var(--acc) 40%,#06232a)}
+#flota svg{display:none}
+#flota::before,body.enfeed #flota::before{clip-path:path("M23 2Q29 0 35 2L34 13H31.5V22C42 22 46 27 46 32C46 37 43 39 43 42C43 46 57 48 57 59C57 69 45 75 29 75S1 69 1 59C1 48 15 46 15 42C15 39 12 37 12 32C12 27 16 22 26.5 22V13H24Z")}
+#flota::before{background:radial-gradient(circle at 29px 34px,var(--boca) 0 5.5px,#fff 6px 7.5px,transparent 8px),linear-gradient(155deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 60%)}
+body.enfeed #flota{--boca:color-mix(in srgb,var(--fondo,#0a6b73) 55%,#000)}
+body.enfeed #flota::before{background:radial-gradient(circle at 29px 34px,var(--boca) 0 5.5px,color-mix(in srgb,var(--fondo,#2cc) 70%,#fff) 6px 7.5px,transparent 8px),linear-gradient(155deg,#fff,color-mix(in srgb,var(--fondo,#2cc) 18%,#fff))}
+body:not(.enfeed) #flota{top:calc(1px + env(safe-area-inset-top,0px));scale:.9;transform-origin:top center}
+/* barra de pestañas a elegir */
+nav#nv button:not([aria-current="true"]),nav#nd button:not([aria-current="true"]){color:var(--ico,#d5e6ea)}
+nav#nv #n5:not([aria-current="true"]){color:var(--ico,#ffd84a)}
+body[data-barra="clara"] nav#nv,body[data-barra="clara"] nav#nd{background:#fff}
+body[data-barra="clara"] nav#nv button:not([aria-current="true"]),body[data-barra="clara"] nav#nd button:not([aria-current="true"]){color:var(--ico,#4d5f69)}
+body[data-barra="clara"] nav#nv #n5:not([aria-current="true"]){color:var(--ico,#8a6200)}
+body[data-barra="color"] nav#nv,body[data-barra="color"] nav#nd{background:color-mix(in srgb,var(--acc) 58%,#000)}
+body[data-barra="color"] nav#nv button:not([aria-current="true"]),body[data-barra="color"] nav#nd button:not([aria-current="true"]){color:var(--ico,#fff)}
+body[data-barra="color"] nav#nv button[aria-current="true"],body[data-barra="color"] nav#nd button[aria-current="true"]{background:#fff;color:#0b1b21}
 </style>
 <div class="w"><div class="top"><span class="big" id="tit">Cuatro cuerdas</span><span style="display:flex;gap:8px;align-items:center"><span id="stats"></span><label id="av" tabindex="0" role="button" aria-label="Poner mi foto">🙂<input id="foto" type="file" accept="image/*" hidden></label></span></div><main id="m"></main></div>
 <nav id="nv" aria-label="Pestañas"><button id="n0">Curso</button><button id="n5" aria-label="Esto es demasiao???">Demasiao</button><button id="n1">Canciones</button><button id="n2">Afinador</button><button id="n3">Practicar</button><button id="n4">Ajustes</button></nav>
@@ -1189,9 +1212,9 @@ const root=document.documentElement,hostTheme=root.dataset.theme,oscuroSis=match
 const ESTILOS={moderno:["Moderno","18px",'"Sora"','"Sora"'],divertido:["Divertido","26px",'"Baloo 2"','"Nunito"'],clasico:["Clásico","6px",'"Fraunces"','"Nunito"'],cartel:["Cartel","4px",'"Anton"','"Archivo"'],cuaderno:["Cuaderno","20px",'"Caveat Brush"','"Patrick Hand"'],comic:["Cómic","8px",'"Bangers"','"Comic Neue"']};
 const letras=Object.entries(ESTILOS).map(([k,e])=>[k,e[0]]),ESQ=[["auto","Según la letra"],["recta","Rectas"],["suave","Suaves"],["redonda","Redondas"]];
 /* valores de fábrica y opciones de cada ajuste */
-const C0={color:"#0fbfa6",tema:"light",estilo:"divertido",esq:"auto",portada:"nivel",talla:"1",frases:"si",vol:"1",meta:"10",zurda:"false"};
+const C0={color:"#0fbfa6",tema:"light",estilo:"divertido",esq:"auto",portada:"nivel",talla:"1",frases:"si",vol:"1",meta:"10",zurda:"false",barra:"oscura",icono:"auto"};
 const D0={marca:"#ffd21f",boton:"tinta",fondo:"auto",letra:"cartel",esq:"igual",luz:"85",entrada:"siempre",camino:"siempre",ritmo:"normal",modo:"gn"};
-const CO={tema:[["light","Claro"],["dark","Oscuro"],["auto","Automático"]],estilo:letras,esq:ESQ,portada:[["nivel","Un color por lección"],["color","Todo en mi color"]],talla:[["1","Normal"],["1.08","Grande"],["1.16","Muy grande"]],frases:[["si","Sí"],["no","No"]],vol:[["0.45","Bajo"],["0.7","Medio"],["1","Alto"]],meta:[["5","5 min"],["10","10 min"],["15","15 min"],["20","20 min"]],zurda:[["false","Diestra"],["true","Zurda"]]};
+const CO={tema:[["light","Claro"],["dark","Oscuro"],["auto","Automático"]],estilo:letras,esq:ESQ,portada:[["nivel","Un color por lección"],["color","Todo en mi color"]],talla:[["1","Normal"],["1.08","Grande"],["1.16","Muy grande"]],frases:[["si","Sí"],["no","No"]],vol:[["0.45","Bajo"],["0.7","Medio"],["1","Alto"]],meta:[["5","5 min"],["10","10 min"],["15","15 min"],["20","20 min"]],zurda:[["false","Diestra"],["true","Zurda"]],barra:[["oscura","Oscura"],["clara","Clara"],["color","De color"]],icono:[["auto","Automático"],["#ffffff","Blanco"],["#ffd84a","Amarillo"],["#7ff0dc","Menta"],["#ff9ec4","Rosa"],["#12222b","Negro"],["#1457b8","Azul"],["#6b2fb3","Morado"],["#a81f3a","Granate"]]};
 const DO={boton:[["tinta","Tinta"],["marca","Color del rótulo"],["curso","El del curso"]],fondo:[["auto","Neutro"],["papel","Papel"],["noche","Noche"],["negro","Negro"],["curso","El del curso"]],letra:[["igual","La del curso"],...letras],esq:[["igual","Las del curso"],...ESQ],luz:[["0","Apagado"],["35","Suave"],["62","Normal"],["85","A tope"]],entrada:[["siempre","Siempre"],["dia","Una vez al día"],["nunca","Nunca"]],camino:[["siempre","Completo"],["corto","Solo la casa"],["nunca","Nada"]],ritmo:[["normal","Normal"],["lento","Lento"]],modo:[["auto","Según la ficha"],["g","Grados"],["n","Notas"],["gn","Las dos"]]};
 const esCol=x=>/^#[0-9a-f]{6}$/i.test(x||"");
 /* deja pasar solo valores conocidos: sirve para lo guardado y para las copias */
@@ -1199,12 +1222,13 @@ const sano=(o,F,V)=>Object.fromEntries(Object.keys(F).map(k=>[k,V[k]?V[k].some(x
 const carga=(o,F,V)=>{const x=sano(o,F,V);if(o?.mio)x.mio=sano(o.mio,F,V);return x};
 let cfg=carga(lee("ukeCfg",{}),C0,CO),cfd=carga(lee("ukeCfgD",{}),D0,DO);
 const tintaDe=c=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.2?"#10262c":"#ffffff"};
+const iconos=k=>["auto",...(k==="clara"?["#12222b","#1457b8","#6b2fb3","#a81f3a"]:["#ffffff","#ffd84a","#7ff0dc","#ff9ec4"])],iconoDe=()=>iconos(cfg.barra).includes(cfg.icono)?cfg.icono:"auto";
 function aplicar(){const y=root.style,b=document.body,zz=b.classList.toggle("zurda",cfg.zurda==="true"),dem=b.classList.contains("dem"),e=ESTILOS[dem&&cfd.letra!=="igual"?cfd.letra:cfg.estilo],q=dem&&cfd.esq!=="igual"?cfd.esq:cfg.esq;
  y.setProperty("--acc",cfg.color);y.setProperty("--on",tintaDe(cfg.color));y.setProperty("--r",{auto:e[1],recta:"4px",suave:"16px",redonda:"28px"}[q]);y.setProperty("--ft",e[2]+",system-ui,sans-serif");y.setProperty("--tx",e[3]+",system-ui,sans-serif");
  y.setProperty("--marca",cfd.marca);y.setProperty("--onm",tintaDe(cfd.marca)==="#ffffff"||cfd.marca==="#ff3b5c"?"#ffffff":"#10262c");y.setProperty("--zo",cfg.talla*(e===ESTILOS.cuaderno?1.07:1));
  const base=cfg.tema==="auto"?hostTheme:cfg.tema,t=dem&&cfd.fondo==="papel"?"light":dem&&/noche|negro/.test(cfd.fondo)?"dark":base;t?root.dataset.theme=t:delete root.dataset.theme;
  const osc=t==="dark"||!t&&oscuroSis.matches,bo=cfd.boton==="marca"?cfd.marca:cfd.boton==="curso"?cfg.color:osc?"#eef4f6":"#12222b";
- b.dataset.f=cfd.fondo;b.classList.toggle("monoc",cfg.portada==="color");b.classList.toggle("sinfra",cfg.frases==="no");
+ b.dataset.f=cfd.fondo;b.dataset.barra=cfg.barra;iconoDe()==="auto"?b.style.removeProperty("--ico"):b.style.setProperty("--ico",cfg.icono);b.classList.toggle("monoc",cfg.portada==="color");b.classList.toggle("sinfra",cfg.frases==="no");
  if(dem){b.style.setProperty("--acc",bo);b.style.setProperty("--on",tintaDe(bo));b.style.setProperty("--fz",cfd.luz*(osc?.68:1)+"%")}else{b.style.removeProperty("--acc");b.style.removeProperty("--on")}}
 oscuroSis.addEventListener?.("change",()=>aplicar());
 aplicar();
@@ -1575,7 +1599,7 @@ function editor(q){const D=q==="d",F=D?D0:C0,V=D?DO:CO,X=()=>D?cfd:cfg,E=EST[q],
  :`<div class="card"><h2>Leer y escuchar</h2>${fila("talla","Tamaño del texto")}${fila("vol","Volumen del ukelele")}${fila("zurda","¿Diestra o zurda?","Cambia el mástil, los diagramas y las explicaciones.")}</div>
  <div class="card"><h2>Tu práctica</h2>${fila("meta","Objetivo de cada día")}${fila("frases","Frases de ánimo")}</div>`,
  ()=>`<div class="card"><h2>Tu progreso</h2><p>Se guarda solo en este navegador. Haz una copia para no perderlo o para pasarlo a otro dispositivo. Incluye tus estilos.</p><button class="p" id="ex">Guardar copia</button><div class="row" style="margin-top:10px"><button id="cp">Copiar texto</button><button id="im">Recuperar copia</button></div><input type="file" id="fi" accept=".json,.txt,application/json,text/plain" hidden><label class="campo">O pega aquí el texto de la copia<textarea id="ta"></textarea></label><button class="ancho" id="pg">Recuperar del texto</button><div class="msg" id="fb2" aria-live="polite"></div></div>${panico()}`];
- m.innerHTML=`<div class="opt etabs" role="group" aria-label="Partes del editor">${["Estilo","Configurar",...(D?[]:["Progreso"])].map((n,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${n}</button>`).join("")}</div>${tab<2?previa(D,tab):""}${T[tab]()}`;
+ m.innerHTML=`<div class="opt etabs" role="group" aria-label="Partes del editor">${["Estilo","Configurar",...(D?[]:["Progreso"])].map((n,i)=>`<button data-t="${i}" aria-pressed="${i===tab}">${n}</button>`).join("")}</div>${tab<2?previa(D,tab):""}${T[tab]()}${!D&&tab===0?`<div class="card"><h2>Barra de pestañas</h2>${fila("barra","Estilo de la barra")}<h3>Color de los iconos</h3><div class="sw" role="group" aria-label="Color de los iconos">${iconos(cfg.barra).map(v=>`<button data-k="icono" data-v="${v}" aria-label="${CO.icono.find(o=>o[0]===v)[1]}" title="${CO.icono.find(o=>o[0]===v)[1]}" aria-pressed="${iconoDe()===v}" style="background:${v==="auto"?"conic-gradient(#ff6b6b,#ffd84a,#0fbfa6,#8b6cf6,#ff6b6b)":v}"></button>`).join("")}</div></div>`:""}`;
  m.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{D?dtabE=+b.dataset.t:etab=+b.dataset.t;para();editor(q);window.scrollTo(0,0)});
  m.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const {k,v}=b.dataset;para();pone({[k]:v});muestraYa(D,k,v)});
  m.querySelectorAll("[data-col]").forEach(b=>b.onchange=e=>pone({[b.dataset.col]:e.target.value}));
@@ -1664,4 +1688,14 @@ const ACICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
  nav.addEventListener("click",e=>{const x=e.target.closest("button");if(x&&x!==b)b.setAttribute("aria-current",false)});
  const f=document.createElement("button");f.type="button";f.id="flota";f.setAttribute("aria-label","Ver acordes");f.innerHTML=ACICO;document.body.append(f);
  f.onclick=()=>{const d=document.createElement("dialog");d.id="hoja";d.innerHTML=`<div class="hcab"><h2>Acordes</h2><button type="button" aria-label="Cerrar">✕</button></div><div></div>`;document.body.append(d);d.querySelector(".hcab button").onclick=()=>d.close();d.addEventListener("close",()=>d.remove());d.onclick=e=>{if(e.target===d)d.close()};pintaAcordes(d.lastChild);d.showModal()}}
+
+/* color del botón según el fondo; se aparta mientras se desliza */
+(()=>{const cv=document.createElement("canvas");cv.width=cv.height=1;const x=cv.getContext("2d",{willReadFrequently:true});
+const rgb=c=>{x.clearRect(0,0,1,1);x.fillStyle="#000";x.fillStyle=c;x.fillRect(0,0,1,1);return [...x.getImageData(0,0,1,1).data].slice(0,3)};
+function fondoActual(){const f=document.getElementById("feed");if(document.body.classList.contains("enfeed")&&f){const s=f.children[Math.round(f.scrollTop/(f.clientHeight||1))];if(s){const cs=getComputedStyle(s),c=cs.backgroundImage.match(/(rgba?|color|oklab|oklch|hsla?)\([^()]*\)|#[0-9a-f]{3,8}/gi);if(c)return c[c.length>>1];return cs.backgroundColor}}return getComputedStyle(document.body).getPropertyValue("--acc").trim()}
+function pinta(){document.body.style.setProperty("--fondo",fondoActual())}
+let p=0;const luego=()=>{if(!p)p=requestAnimationFrame(()=>{p=0;pinta()})};
+new MutationObserver(luego).observe(document.body,{attributes:true,attributeFilter:["class","data-f"],childList:true,subtree:true});
+new MutationObserver(luego).observe(document.documentElement,{attributes:true});
+let q=0;document.addEventListener("scroll",e=>{luego();if(e.target.id==="hoja"||e.target.closest?.("#hoja"))return;document.body.classList.add("moviendo");clearTimeout(q);q=setTimeout(()=>document.body.classList.remove("moviendo"),600)},true);luego()})();
 </script>
