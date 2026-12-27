@@ -324,6 +324,9 @@ body[data-barra="clara"] nav#nv #n5:not([aria-current="true"]){color:var(--ico,#
 body[data-barra="color"] nav#nv,body[data-barra="color"] nav#nd{background:color-mix(in srgb,var(--acc) 58%,#000)}
 body[data-barra="color"] nav#nv button:not([aria-current="true"]),body[data-barra="color"] nav#nd button:not([aria-current="true"]){color:var(--ico,#fff)}
 body[data-barra="color"] nav#nv button[aria-current="true"],body[data-barra="color"] nav#nd button[aria-current="true"]{background:#fff;color:#0b1b21}
+/* en Ajustes no sale el botón de acordes */
+body:not(.dem):has(#n4[aria-current="true"]) #flota,body.dem:has(#d4[aria-current="true"]) #flota{display:none}
+body:not(.enfeed):not(.dem):has(#n4[aria-current="true"]) .top{padding-right:0}
 </style>
 <div class="w"><div class="top"><span class="big" id="tit">Cuatro cuerdas</span><span style="display:flex;gap:8px;align-items:center"><span id="stats"></span><label id="av" tabindex="0" role="button" aria-label="Poner mi foto">🙂<input id="foto" type="file" accept="image/*" hidden></label></span></div><main id="m"></main></div>
 <nav id="nv" aria-label="Pestañas"><button id="n0">Curso</button><button id="n5" aria-label="Esto es demasiao???">Demasiao</button><button id="n1">Canciones</button><button id="n2">Afinador</button><button id="n3">Practicar</button><button id="n4">Ajustes</button></nav>
