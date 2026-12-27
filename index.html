@@ -348,6 +348,15 @@ body:not(.enfeed):not(.dem):has(#n4[aria-current="true"]) .top{padding-right:0}
 .avcab .avm{width:140px;height:140px}@media(max-height:700px){.avcab .avm{width:88px;height:88px}}
 .avh{display:block;font-size:1.15em;font-weight:900}
 .avn input{font:inherit;font-weight:700;padding:9px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);width:auto}.avn input:focus{outline:none;border-color:var(--acc)}
+#avp1{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+#avp1::backdrop{background:transparent}
+#avp1 .avfoco{position:fixed;padding:0;border:3px solid #fff;border-radius:50%;background:#0b1b21 center/cover;font-size:22px;cursor:pointer;box-shadow:0 0 0 5px #ffd84a,0 0 28px 10px #ffd84a,0 0 0 200vmax rgba(5,20,26,.72);animation:avluz .7s ease-out 3}
+#avp1 .avglobo{position:fixed;right:16px;width:min(280px,calc(100% - 32px));background:#fff;color:#0b1b21;border-radius:18px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#avp1 .avglobo::after{content:"";position:absolute;bottom:-11px;right:calc(var(--x) - 28px);border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+#avp1 .avglobo b{font-size:19px}#avp1 .avglobo p{margin:6px 0 10px;line-height:1.4}
+#avp1 .avglobo button{font:inherit;font-weight:700;background:none;border:0;padding:6px 0;color:#4d5f69;text-decoration:underline;cursor:pointer}
+@keyframes avluz{50%{transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){#avp1 .avfoco{animation:none}}
 </style>
 <div class="w"><div class="top"><span class="big" id="tit">Cuatro cuerdas</span><span style="display:flex;gap:8px;align-items:center"><span id="stats"></span><label id="av" tabindex="0" role="button" aria-label="Poner mi foto">🙂<input id="foto" type="file" accept="image/*" hidden></label></span></div><main id="m"></main></div>
 <nav id="nv" aria-label="Pestañas"><button id="n0">Curso</button><button id="n1">Canciones</button><button id="n2">Afinador</button><button id="n3">Practicar</button><button id="n5" aria-label="Esto es demasiao???">Demasiao</button><button id="n4">Ajustes</button></nav>
@@ -1898,5 +1907,21 @@ $("av").setAttribute("aria-label","Mi avatar");
 $("foto").addEventListener("change",()=>{A.on=false;guarda();setTimeout(()=>{if(d.open)pinta()},600)});
 if(A.on)avatar(url(A.o));
 rotulo();
+/* primera vez: se ilumina el botón de mi foto y un mensaje lo señala */
+const KV=KA+"Visto",mira=()=>{try{return localStorage.getItem(KV)||localStorage.getItem(KA)||localStorage.getItem(KF)}catch(e){return 1}};
+function presenta(){
+ const r=$("rf");if(mira()||!r||document.querySelector("dialog[open]"))return;
+ const q=r.getBoundingClientRect();if(!q.width||q.bottom>innerHeight||q.top<0)return;
+ const h=document.createElement("dialog");h.id="avp1";h.setAttribute("aria-label","Elige tu avatar");
+ h.innerHTML=`<button type="button" class="avfoco" aria-label="Elegir mi avatar">${r.textContent.trim()||""}</button><div class="avglobo"><b>¡Empieza por ti!</b><p>Toca el círculo para elegir avatar, poner tu nombre o usar tu foto.</p><button type="button" data-k="luego">Ahora no</button></div>`;
+ document.body.append(h);
+ const f=h.querySelector(".avfoco"),g=h.querySelector(".avglobo");
+ const coloca=()=>{const c=r.getBoundingClientRect();Object.assign(f.style,{left:c.left+"px",top:c.top+"px",width:c.width+"px",height:c.height+"px",backgroundImage:r.style.backgroundImage});g.style.bottom=(innerHeight-c.top+22)+"px";g.style.setProperty("--x",(innerWidth-c.left-c.width/2)+"px")};
+ const fin=()=>{try{localStorage.setItem(KV,"1")}catch(e){}removeEventListener("resize",coloca);h.close();h.remove()};
+ h.showModal();coloca();addEventListener("resize",coloca);
+ h.addEventListener("cancel",e=>{e.preventDefault();fin()});
+ h.addEventListener("click",e=>{const si=e.target.closest(".avfoco");fin();if(si)abre()});
+}
+setTimeout(presenta,900);
 })();
 </script>
