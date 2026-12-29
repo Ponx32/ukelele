@@ -1,3 +1,3 @@
-# Cuatro cuerdas
+# 4 cuerdas
 
 App web para aprender ukelele.
